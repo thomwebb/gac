@@ -96,9 +96,9 @@ For Anthropic-compatible: mirror `custom_anthropic.py`. For OAuth: mirror `chatg
 Two edits, both alphabetically ordered with neighbors:
 
 ```python
-from .crof import CrofProvider          # add to imports
+from .crof import CrofProvider  # add to imports
 
-register_provider("crof", CrofProvider) # add to registrations
+register_provider("crof", CrofProvider)  # add to registrations
 ```
 
 ### 5. Wire into `uvx gac init` (`src/gac/model_cli.py`)

@@ -259,12 +259,11 @@ git commit -m "$MESSAGE"
 # Python integration example
 import subprocess
 
+
 def get_commit_message():
-    result = subprocess.run(
-        ["gac", "--message-only", "--yes"],
-        capture_output=True, text=True
-    )
+    result = subprocess.run(["gac", "--message-only", "--yes"], capture_output=True, text=True)
     return result.stdout.strip()
+
 
 message = get_commit_message()
 print(f"Generated message: {message}")

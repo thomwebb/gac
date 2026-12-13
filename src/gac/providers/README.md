@@ -165,6 +165,7 @@ def _get_my_provider() -> MyProvider:
     """Lazy getter to initialize provider at call time."""
     return MyProvider(MyProvider.config)
 
+
 @handle_provider_errors("My Provider")
 def call_my_provider_api(model: str, messages: list[dict], temperature: float, max_tokens: int) -> str:
     """Call My Provider API."""
@@ -234,7 +235,9 @@ def _get_api_key(self) -> str:
 ### Pattern 4: Model Preprocessing (e.g., Synthetic - adding prefixes)
 
 ```python
-def _build_request_body(self, messages: list[dict], temperature: float, max_tokens: int, model: str, **kwargs) -> dict[str, Any]:
+def _build_request_body(
+    self, messages: list[dict], temperature: float, max_tokens: int, model: str, **kwargs
+) -> dict[str, Any]:
     """Preprocess model name."""
     data = super()._build_request_body(messages, temperature, max_tokens, model, **kwargs)
     # Add "hf:" prefix for HuggingFace models
@@ -265,7 +268,9 @@ def _parse_response(self, response: dict[str, Any]) -> str:
 ### Pattern 6: System Message Handling (e.g., Claude Code)
 
 ```python
-def _build_request_body(self, messages: list[dict], temperature: float, max_tokens: int, model: str, **kwargs) -> dict[str, Any]:
+def _build_request_body(
+    self, messages: list[dict], temperature: float, max_tokens: int, model: str, **kwargs
+) -> dict[str, Any]:
     """Extract and handle system messages."""
     anthropic_messages = []
     system_instructions = ""
@@ -344,29 +349,40 @@ Each provider has comprehensive tests in `tests/providers/test_<provider>.py`.
 ```python
 class TestProviderImports:
     """Test imports."""
+
     def test_import_provider(self): ...
+
 
 class TestProviderMocked(BaseProviderTest):
     """Standard mocked tests (inherited from BaseProviderTest)."""
-    @property
-    def provider_name(self) -> str: return "my-provider"
 
     @property
-    def provider_module(self) -> str: return "gac.providers.my_provider"
+    def provider_name(self) -> str:
+        return "my-provider"
 
     @property
-    def api_function(self): return call_my_provider_api
+    def provider_module(self) -> str:
+        return "gac.providers.my_provider"
 
     @property
-    def api_key_env_var(self) -> str: return "MY_PROVIDER_API_KEY"
+    def api_function(self):
+        return call_my_provider_api
+
+    @property
+    def api_key_env_var(self) -> str:
+        return "MY_PROVIDER_API_KEY"
+
 
 class TestProviderEdgeCases:
     """Provider-specific edge cases."""
+
     def test_custom_behavior(self): ...
+
 
 @pytest.mark.integration
 class TestProviderIntegration:
     """Real API tests (skipped by default)."""
+
     def test_real_api_call(self): ...
 ```
 
