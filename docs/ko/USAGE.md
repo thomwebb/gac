@@ -257,12 +257,11 @@ git commit -m "$MESSAGE"
 # Python 통합 예시
 import subprocess
 
+
 def get_commit_message():
-    result = subprocess.run(
-        ["gac", "--message-only", "--yes"],
-        capture_output=True, text=True
-    )
+    result = subprocess.run(["gac", "--message-only", "--yes"], capture_output=True, text=True)
     return result.stdout.strip()
+
 
 message = get_commit_message()
 print(f"생성된 메시지: {message}")

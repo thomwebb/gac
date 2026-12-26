@@ -43,7 +43,7 @@ dependencies = [
     "textual>=0.80.0",
 
     # MCP support for agent integration
-    "mcp[cli]>=1.0.0",
+    "mcp[cli]>=1.0.0,<2",
 
 ]
 

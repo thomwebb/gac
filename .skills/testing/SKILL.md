@@ -66,10 +66,12 @@ Each provider has three test types. See `tests/providers/conftest.py` for `BaseP
 class TestOpenAIImports:
     def test_import_module(self):
         from gac.providers import openai
+
         assert openai is not None
 
     def test_provider_in_registry(self):
         from gac.providers import PROVIDER_REGISTRY
+
         assert "openai" in PROVIDER_REGISTRY
 ```
 

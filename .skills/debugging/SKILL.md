@@ -83,17 +83,22 @@ from pathlib import Path
 with tempfile.TemporaryDirectory() as tmpdir:
     with patch("gac.stats.store.STATS_FILE", Path(tmpdir) / "debug.json"):
         from gac.stats import save_stats
+
         save_stats({"model": "test"})  # safe — writes to temp
 ```
 
 ## Using pdb
 
 ```python
-import pdb; pdb.set_trace()  # Breakpoint
+import pdb
+
+pdb.set_trace()  # Breakpoint
 
 # Conditional
 if data.get("error"):
-    import pdb; pdb.set_trace()
+    import pdb
+
+    pdb.set_trace()
 ```
 
 Remove debug breakpoints before committing.
@@ -104,7 +109,9 @@ Use `logging`, not `print()`:
 
 ```python
 import logging
+
 logger = logging.getLogger(__name__)
+
 
 def parse_response(response: dict[str, Any]) -> str:
     logger.debug("Received response keys: %s", list(response.keys()))
